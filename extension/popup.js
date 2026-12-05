@@ -90,14 +90,21 @@ async function follow(slug) {
         $sub.textContent = "This channel is already being captured.";
         setButton("Following", "quiet", true);
       }
-    } else if (rr.status === 429) {
-      $sub.textContent = "Too many requests. Try again later.";
-      setButton("Follow", "primary", false);
-      $btn.onclick = () => follow(slug);
     } else {
-      $sub.textContent = "Something went wrong.";
-      setButton("Retry", "primary", false);
-      $btn.onclick = () => follow(slug);
+      const jj = await rr.json().catch(() => ({}));
+      const detail = (jj && jj.detail) ? String(jj.detail) : "Something went wrong.";
+      if (rr.status === 429) {
+        $sub.textContent = "Too many requests. Try again later.";
+        setButton("Follow", "primary", false);
+        $btn.onclick = () => follow(slug);
+      } else if (rr.status === 503) {
+        $sub.textContent = detail;
+        setButton("Retry", "primary", false);
+        $btn.onclick = () => follow(slug);
+      } else {
+        $sub.textContent = detail;
+        setButton("Follow", "primary", true);
+      }
     }
   } catch (e) {
     $sub.textContent = "Network error.";
