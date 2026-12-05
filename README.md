@@ -1,7 +1,7 @@
 <a id="readme-top"></a>
 
 <div align="center">
-  <img src="icon.png" alt="KickNoSub Logo" width="120" height="120">
+  <img src="logo.png" alt="KickNoSub Logo" width="120" height="120">
 
   <h3 align="center">KickNoSub</h3>
 
