@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "KickNoSub",
+  "version": "2.0",
+  "description": "Unlock subscriber-only videos on Kick by replacing the overlay with an HLS player.",
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "permissions": [],
+  "host_permissions": [
+    "*://kick.com/*",
+    "*://*.kick.com/*",
+    "https://rid.feeltheheat.tech/*",
+    "https://api.github.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://kick.com/*",
+        "*://www.kick.com/*"
+      ],
+      "js": [
+        "src/resources/hls.min.js",
+        "src/scripts/content.js"
+      ],
+      "css": [
+        "src/styles/styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/resources/hls.min.js"
+      ],
+      "matches": [
+        "*://kick.com/*",
+        "*://*.kick.com/*"
+      ]
+    }
+  ]
+}
